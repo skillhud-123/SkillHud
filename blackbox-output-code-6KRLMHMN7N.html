@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillShareHub - Learn & Teach Skills</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SkillShareHub</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#teach" class="nav-link">Teach</a></li>
+                    <li><a href="#games" class="nav-link">Games</a></li>
+                    <li><a href="#profile" class="nav-link">Profile</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Learn Skills, Teach Skills, Master Life!</h1>
+            <p>Discover amazing skills from experts or share your knowledge with the world. Play fun games to learn faster!</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('skills')">Start Learning</button>
+                <button class="btn-secondary" onclick="scrollToSection('teach')">Start Teaching</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2>Popular Skills</h2>
+            <div class="skills-grid" id="skillsGrid">
+                <!-- Skills will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Teach Section -->
+    <section id="teach" class="teach-section">
+        <div class="container">
+            <h2>Share Your Skills</h2>
+            <div class="teach-form-container">
+                <form id="teachForm" class="teach-form">
+                    <div class="form-group">
+                        <label>Skill Title</label>
+                        <input type="text" id="skillTitle" placeholder="e.g., Python Programming" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="skillDesc" placeholder="Describe what students will learn..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="skillCategory" required>
+                            <option value="">Select Category</option>
+                            <option value="programming">Programming</option>
+                            <option value="design">Design</option>
+                            <option value="business">Business</option>
+                            <option value="language">Languages</option>
+                            <option value="music">Music</option>
+                            <option value="cooking">Cooking</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Your Skill</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section id="games" class="games-section">
+        <div class="container">
+            <h2>Learn with Fun Games</h2>
+            <div class="games-grid">
+                <!-- Typing Game -->
+                <div class="game-card" onclick="startTypingGame()">
+                    <i class="fas fa-keyboard"></i>
+                    <h3>Typing Master</h3>
+                    <p>Improve your typing speed and accuracy</p>
+                </div>
+                <!-- Memory Game -->
+                <div class="game-card" onclick="startMemoryGame()">
+                    <i class="fas fa-brain"></i>
+                    <h3>Memory Boost</h3>
+                    <p>Enhance your memory and focus</p>
+                </div>
+                <!-- Quiz Game -->
+                <div class="game-card" onclick="startQuizGame()">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Quick Quiz</h3>
+                    <p>Test your knowledge instantly</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Modal -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeGameModal()">&times;</span>
+            <div id="gameContainer">
+                <!-- Game content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Section -->
+    <section id="profile" class="profile-section">
+        <div class="container">
+            <h2>Your Profile</h2>
+            <div class="profile-stats">
+                <div class="stat">
+                    <h3 id="skillsLearned">0</h3>
+                    <p>Skills Learned</p>
+                </div>
+                <div class="stat">
+                    <h3 id="skillsTaught">0</h3>
+                    <p>Skills Taught</p>
+                </div>
+                <div class="stat">
+                    <h3 id="xpPoints">0</h3>
+                    <p>XP Points</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 SkillShareHub. Learn, Teach, Grow!</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
